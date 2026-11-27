@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#202124">
+  <title>WeatherNow</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app">
+    <header class="topbar">
+      <div class="brand"><span class="brand-icon">☀</span> WeatherNow</div>
+      <form id="searchForm" class="search">
+        <span>⌕</span>
+        <input id="cityInput" type="search" placeholder="Search city..." autocomplete="off" aria-label="Search city">
+        <button type="submit" aria-label="Search">🔍</button>
+      </form>
+      <button id="locationBtn" class="location-btn" type="button">◎ Use my location</button>
+    </header>
+
+    <div id="status" class="status" role="status">Getting weather...</div>
+
+    <section class="location-heading">
+      <div>
+        <div class="eyebrow">CURRENT WEATHER</div>
+        <h1 id="locationName">Your location</h1>
+        <p id="updatedAt" class="muted">Live weather</p>
+      </div>
+      <div class="current-summary">
+        <div id="currentIcon" class="big-icon">☀️</div>
+        <div>
+          <div class="temperature"><span id="currentTemp">--</span><sup>°C</sup></div>
+          <div id="condition" class="condition">Loading...</div>
+          <div class="muted">Feels like <span id="feelsLike">--</span>°</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="card hourly-card">
+      <div class="section-title"><h2>Hourly forecast</h2><span class="muted">Next 24 hours</span></div>
+      <div id="hourly" class="hourly-list"></div>
+    </section>
+
+    <section class="card">
+      <div class="section-title"><h2>7-day forecast</h2><span class="muted">Daily outlook</span></div>
+      <div id="daily" class="daily-list"></div>
+    </section>
+
+    <section class="details">
+      <details class="card detail-card" open>
+        <summary><span class="detail-symbol">☔</span><span class="detail-name">Precipitation</span><span class="detail-value" id="precipSummary">--%</span><span class="chevron">⌄</span></summary>
+        <div class="detail-content">
+          <p>Today's precipitation chance <strong id="precipChance">--%</strong></p>
+          <p>Today's total rainfall <strong id="rainTotal">-- mm</strong></p>
+          <div id="precipHours" class="mini-chart"></div>
+        </div>
+      </details>
+
+      <details class="card detail-card">
+        <summary><span class="detail-symbol">〰</span><span class="detail-name">Wind</span><span class="detail-value" id="windSummary">-- km/h</span><span class="chevron">⌄</span></summary>
+        <div class="detail-content">
+          <div class="metric-grid">
+            <div><span class="muted">Wind speed</span><strong id="windSpeed">-- km/h</strong></div>
+            <div><span class="muted">Wind direction</span><strong id="windDirection">--</strong></div>
+            <div><span class="muted">Today's max</span><strong id="windMax">-- km/h</strong></div>
+          </div>
+        </div>
+      </details>
+
+      <details class="card detail-card">
+        <summary><span class="detail-symbol">♧</span><span class="detail-name">Humidity</span><span class="detail-value" id="humiditySummary">--%</span><span class="chevron">⌄</span></summary>
+        <div class="detail-content">
+          <p>Relative humidity <strong id="humidityValue">--%</strong></p>
+          <div class="humidity-track"><div id="humidityBar"></div></div>
+          <p class="muted">Today's average <strong id="humidityAverage">--%</strong></p>
+        </div>
+      </details>
+
+      <details class="card detail-card" open>
+        <summary><span class="detail-symbol">≋</span><span class="detail-name">Air quality</span><span class="aq-dot" id="aqDot"></span><span class="detail-value" id="aqSummary">Loading AQI</span><span class="chevron">⌄</span></summary>
+        <div class="detail-content">
+          <div class="aqi-main">
+            <div id="aqiNumber" class="aqi-number">--</div>
+            <div><div id="aqiLabel" class="aqi-label">Air quality</div><p class="muted">European AQI (0–100+)</p></div>
+          </div>
+          <div class="aqi-scale"><div id="aqiMarker"></div></div>
+          <div class="scale-labels"><span>Good</span><span>Fair</span><span>Moderate</span><span>Poor</span><span>Very poor</span></div>
+          <div class="metric-grid pollutant-grid">
+            <div><span class="muted">PM2.5</span><strong id="pm25">-- μg/m³</strong></div>
+            <div><span class="muted">PM10</span><strong id="pm10">-- μg/m³</strong></div>
+            <div><span class="muted">NO₂</span><strong id="no2">-- μg/m³</strong></div>
+            <div><span class="muted">O₃</span><strong id="o3">-- μg/m³</strong></div>
+          </div>
+          <p id="aqAdvice" class="aq-advice">Air quality information</p>
+          <p class="muted tiny">AQI shown here uses the European AQI scale from Open-Meteo. It may differ from India's CPCB AQI.</p>
+        </div>
+      </details>
+    </section>
+    <footer>Weather data: Open-Meteo · Weather forecasts are estimates</footer>
+  </div>
+  <script src="script1.js"></script>
+</body>
+</html>
